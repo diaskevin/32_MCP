@@ -43,6 +43,90 @@ Popular Tools & Workflows
 • Browser & Client Playgrounds: Use MCP Playground Online to test URL-reachable servers, mock servers, and client configs in the browser, or MCPJam for local testing, debugging, and evaluations across multiple AI clients.
 • Automated Eval & CI Suites: Use frameworks like mcp-evals, DeepEval, or CLI runners in CI/CD to score tool selection, argument accuracy, and regression fixtures automatically.
 
+A simple way to think about it:
+
+MCP Server	Claude Code
+A tool provider	An AI coding agent/application
+Exposes capabilities to AI models	Uses capabilities through MCP
+Similar to an API with a standard protocol	Similar to an IDE assistant
+Can provide access to GitHub, Jira, files, databases, browsers, etc.	Can connect to MCP servers to perform tasks
+What is MCP?
+
+MCP (Model Context Protocol) is an open standard introduced by Anthropic that allows AI assistants to connect to external tools and data sources in a consistent way.
+
+Think of MCP as: USB-C for AI tools
+Instead of every AI vendor needing custom integrations for GitHub, Jira, databases, browsers, and file systems, they can all speak MCP.
+  What is an MCP Server?
+    An MCP server exposes tools or data.
+      Examples:
+        GitHub MCP Server
+          Read repositories
+          Create pull requests
+          View issues
+        Jira MCP Server:
+          Create tickets
+          Update stories
+          Query boards
+      File System MCP Server
+        Read files
+        Write files
+        Search directories
+  The server does not contain intelligence. It simply provides capabilities.
+
+What is Claude Code?
+Claude Code is Anthropic's agentic coding tool.
+  It can:
+    Read and modify code
+    Run tests
+    Create commits
+    Refactor projects
+    Use MCP servers
+Claude Code is the "worker" that uses tools.
+Analogy
+  Imagine a workshop:
+    Claude Code = the mechanic
+    MCP Server = the toolbox
+    MCP Protocol = the standard way tools fit into the toolbox
+The mechanic does the thinking. The tools do the work.
+In your test automation world
+You might have:
+  Plain Text
+  Claude Code
+  |
+  +-- GitHub MCP
+  +-- Jira MCP
+  +-- Playwright MCP
+  +-- File System MCP
+
+  You could then ask:
+    "Create a Selenium 4 test for this bug, commit it to a new branch, run the tests, and create a pull request."
+      Claude Code would:
+        Read Jira via Jira MCP.
+        Modify code via File System MCP.
+        Run tests.
+        Push to GitHub via GitHub MCP.
+        Open the PR.
+
+MCP vs GitHub MCP Registry
+The GitHub MCP Registry is simply a catalogue of available MCP servers.
+  Think:
+    MCP = the standard
+    MCP Server = an implementation of that standard
+    GitHub MCP Registry = the app store/catalogue where you find MCP servers
+    Claude Code/Copilot/Cursor = clients that consume MCP servers
+For Selenium, CI/CD and test automation, the most useful MCP servers are typically:
+  GitHub
+  Jira
+  Playwright
+  Browser Automation
+  Azure DevOps
+  File System
+  Docker/Kubernetes
+
+These can turn an AI assistant into a much more powerful automation engineer rather than just a chatbot.
+
+
+
 MCP (SELENIUM / JAVA)
 Using MCP with Java and Selenium typically means connecting an AI coding agent (such as Claude Desktop, Cursor, or VS Code Copilot) to a Selenium MCP server so the agent can drive a live browser, inspect the DOM, and generate or self-heal Java test suites (JUnit 5 or TestNG).
 
