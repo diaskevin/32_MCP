@@ -318,46 +318,38 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SeleniumMcpServerTest {
-
     private static McpSyncClient client;
-
     @BeforeAll
     static void startMcpServer() {
         String javaBin = System.getProperty("java.home") + "/bin/java";
         String classpath = System.getProperty("java.class.path");
-
-        ServerParameters params = ServerParameters.builder(javaBin)
+          ServerParameters params = ServerParameters.builder(javaBin)
                 .args("-cp", classpath, "com.example.mcp.SeleniumMcpServer")
                 .build();
-
-        client = McpClient.sync(new StdioClientTransport(params))
+          client = McpClient.sync(new StdioClientTransport(params))
                 .requestTimeout(Duration.ofSeconds(30))
                 .build();
         client.initialize();
     }
-
     @AfterAll
     static void stopMcpServer() {
         if (client != null) {
             client.closeGracefully();
         }
     }
-
     @Test
     void shouldListSeleniumTools() {
         ListToolsResult toolsResult = client.listTools();
         assertTrue(toolsResult.tools().stream().anyMatch(t -> t.name().equals("open_url")));
         assertTrue(toolsResult.tools().stream().anyMatch(t -> t.name().equals("get_title")));
     }
-
     @Test
     void shouldNavigateAndReadPageTitle() {
         CallToolResult navResult = client.callTool(
                 new CallToolRequest("open_url", Map.of("url", "https://example.com"))
         );
         assertFalse(navResult.isError());
-
-        CallToolResult titleResult = client.callTool(
+          CallToolResult titleResult = client.callTool(
                 new CallToolRequest("get_title", Map.of())
         );
         TextContent content = (TextContent) titleResult.content().get(0);
@@ -367,18 +359,21 @@ class SeleniumMcpServerTest {
 Use code with caution.
 
 4. Connect Your Java MCP Server to GitHub Copilot in IntelliJ
-a. Package your project into a runnable JAR (e.g., mvn clean package using maven-shade-plugin so all dependencies are bundled).
-b. In IntelliJ, open Settings → Tools → AI Assistant → Model Context Protocol (or your Copilot mcp.json) and register your JAR:json
-{
-  "mcpServers": {
-    "java-selenium": {
-      "command": "java",
-      "args": ["-jar", "/absolute/path/to/your-selenium-mcp-server.jar"]
-    }
-  }
-}
-Use code with caution.
-c. Important Caveat: Never write debug System.out.println(...) statements in your MCP server code—STDIO transport uses standard output exclusively for JSON-RPC messages, so stray console prints will break the connection. Always log to System.err or an SLF4J file appender.
+    a. Package your project into a runnable JAR (e.g., mvn clean package using maven-shade-plugin so all dependencies are bundled).
+    b. In IntelliJ, open Settings → Tools → AI Assistant → Model Context Protocol (or your Copilot mcp.json) and register your JAR:json
+      {
+        "mcpServers": {
+          "java-selenium": {
+            "command": "java",
+            "args": ["-jar", "/absolute/path/to/your-selenium-mcp-server.jar"]
+          }
+        }
+      }
+      Use code with caution.
+    c. Important Caveat:
+         Never write debug System.out.println(...) statements in your MCP server code—STDIO transport uses standard output exclusively for JSON-RPC messages,
+         so stray console prints will break the connection
+         Always log to System.err or an SLF4J file appender
 
 Further Exploration:
 • Additional Selenium tool handlers (such as click_element, type_text, and get_dom_snapshot)?
